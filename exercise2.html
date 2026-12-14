@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+        label { display: block; margin-top: 12px; }
+        input { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; }
+        button { margin-top: 16px; padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Student Registration Form</h1>
+
+    <form id="registrationForm">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" required>
+
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div id="output" hidden>
+        <h2>Registered Information</h2>
+        <p>Student Name: <span id="showName"></span></p>
+        <p>Student ID: <span id="showId"></span></p>
+        <p>Email Address: <span id="showEmail"></span></p>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // stop the page from reloading
+
+            document.getElementById("showName").textContent = document.getElementById("studentName").value;
+            document.getElementById("showId").textContent = document.getElementById("studentId").value;
+            document.getElementById("showEmail").textContent = document.getElementById("email").value;
+            document.getElementById("output").hidden = false;
+        });
+    </script>
+</body>
+</html>

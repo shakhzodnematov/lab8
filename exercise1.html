@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Colour Changer</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: Arial, sans-serif; text-align: center; padding: 40px 16px; }
+        .box { display: inline-block; background: Canvas; color: CanvasText; padding: 24px 32px; border: 1px solid GrayText; border-radius: 8px; }
+        button { padding: 10px 20px; margin: 4px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Change Background Colour</h1>
+        <button type="button" onclick="changeColour('Red')">Red</button>
+        <button type="button" onclick="changeColour('Blue')">Blue</button>
+        <button type="button" onclick="changeColour('Green')">Green</button>
+        <p id="result">No colour selected</p>
+    </div>
+
+    <script>
+        function changeColour(colour) {
+            document.body.style.backgroundColor = colour;
+            document.getElementById("result").textContent = "Selected colour: " + colour;
+        }
+    </script>
+</body>
+</html>

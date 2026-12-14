@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Selection</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+        select { width: 100%; padding: 8px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Select a Programme</h1>
+
+    <label for="programme">Programme:</label>
+    <select id="programme">
+        <option value="">-- Choose a programme --</option>
+        <option value="FIA">Foundation in Arts (FIA)</option>
+        <option value="FIC">Foundation in Computing (FIC)</option>
+    </select>
+
+    <h2 id="programmeName"></h2>
+    <p id="description"></p>
+
+    <script>
+        const programmes = {
+            FIA: {
+                name: "Foundation in Arts (FIA)",
+                description: "A foundation programme that prepares students for degree studies in fields such as business, social sciences and humanities."
+            },
+            FIC: {
+                name: "Foundation in Computing (FIC)",
+                description: "A foundation programme that prepares students for degree studies in computing, covering areas such as programming, mathematics and web technology."
+            }
+        };
+
+        document.getElementById("programme").addEventListener("change", function () {
+            const selected = programmes[this.value];
+            document.getElementById("programmeName").textContent = selected ? selected.name : "";
+            document.getElementById("description").textContent = selected ? selected.description : "";
+        });
+    </script>
+</body>
+</html>

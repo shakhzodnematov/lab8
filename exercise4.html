@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Description</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+        textarea { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Student Description</h1>
+
+    <label for="description">Write a short description about yourself:</label>
+    <textarea id="description" rows="6"></textarea>
+
+    <p>Total characters: <span id="count">0</span></p>
+
+    <script>
+        const textArea = document.getElementById("description");
+
+        // "input" fires on typing, deleting and pasting
+        textArea.addEventListener("input", function () {
+            document.getElementById("count").textContent = textArea.value.length;
+        });
+    </script>
+</body>
+</html>
